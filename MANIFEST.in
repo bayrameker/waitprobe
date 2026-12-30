@@ -1,0 +1,8 @@
+include CONTRIBUTING.md
+include examples/inbox.py
+include adapters/python/langgraph_probe.py adapters/python/requirements.in adapters/python/requirements.txt
+include adapters/node/*.mjs adapters/node/package.json adapters/node/yarn.lock
+include docs/*.md docs/report.png
+include results/*.json results/README.md
+include tests/*.py
+include ci/github-actions.yml

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+results/*.json linguist-generated=true
+adapters/node/yarn.lock linguist-generated=true
+adapters/python/requirements.txt linguist-generated=true

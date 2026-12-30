@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "waitprobe"
+version = "0.1.0"
+description = "Test whether parallel workflow replies reach the right step and leave the right questions pending."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+authors = [{ name = "Bayram Eker" }]
+keywords = ["workflows", "testing", "interrupts", "langgraph", "mastra"]
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+waitprobe = "waitprobe.cli:main"
+
+[project.urls]
+Repository = "https://github.com/bayrameker/waitprobe"
+Issues = "https://github.com/bayrameker/waitprobe/issues"
+
+[tool.setuptools]
+packages = ["waitprobe"]
+
+[tool.setuptools.package-data]
+waitprobe = ["report.html", "py.typed"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 96
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>WaitProbe · Reply report</title>
+<style>
+:root{
+  --ink:#142c2c; --dim:#506764; --line:#d6e0dd; --paper:#f4f6f3; --white:#fff;
+  --green:#075649; --mint:#e1f3ea; --bad:#992d13; --rose:#fff1e9;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.2;letter-spacing:-.04em}
+h2{font-size:18px;line-height:1.4;letter-spacing:-.025em}
+h3{font-size:15px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #879c97;border-radius:7px;min-height:38px;padding:7px 12px}
+button:hover,select:hover{border-color:var(--green);background:#f1faf6}
+:focus-visible{outline:3px solid #005de0;outline-offset:3px}
+code,.mono{font:14px/1.5 var(--mono);letter-spacing:-.01em}
+.wrap{width:min(1190px,93%);margin:auto}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:absolute;background:white;padding:10px;z-index:5;top:8px;left:8px}
+[hidden]{display:none!important}
+:where(main,header,footer) *{min-width:0;overflow-wrap:anywhere}
+.top{background:#102f2e;color:white}
+.nav,.brand,.split,.row,.pill,.choice,.stat-line,.stage,.meta,.trail,.count,.foot{display:flex;align-items:center}
+.nav,.split,.foot{justify-content:space-between;gap:14px}
+.nav{min-height:68px}
+.brand{font-weight:730;font-size:21px;letter-spacing:-.65px;gap:10px}
+.brand svg{height:36px;width:36px}
+.nav .small{color:#c3dfd4;margin-left:12px;padding-left:17px;border-left:1px solid #56807a}
+.nav button{background:transparent;color:white;border:1px solid #779891;display:flex;align-items:center;gap:9px;font-size:14px}
+.nav button:hover{background:#28524a}
+.nav :focus-visible{outline-color:#99edcb}
+.small,.label{color:var(--dim);font-size:13px;font-weight:510}
+.label{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:730}
+.intro{padding:28px 0 22px}
+.meta,.row,.trail{gap:10px;flex-wrap:wrap}
+.meta{margin-top:8px;color:var(--dim);gap:8px 18px;font-size:14px}
+.meta code{color:var(--ink)}
+.pill,.count{background:var(--mint);color:var(--green);padding:5px 11px;border-radius:30px;font-weight:670;font-size:13px;gap:7px;white-space:nowrap}
+.problem{color:var(--bad);background:var(--rose)}
+.pill.problem{box-shadow:inset 0 0 0 1px #eec4ae}
+.stats,.panel{background:var(--white);border-radius:13px;border:1px solid var(--line);box-shadow:0 2px 3px #142c2c03}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:20px 0}
+.stat{padding:0 24px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat-line{gap:8px;margin:6px 0 2px;font-size:30px;font-weight:670;letter-spacing:-.04em;line-height:1.25;font-variant-numeric:tabular-nums}
+.stat-line span{font-size:18px;letter-spacing:-.02em;color:var(--dim);font-weight:450}
+.warn{color:var(--bad)}
+.ok{color:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(232px,25%) 1fr;gap:18px;align-items:start;margin:18px 0}
+.side{padding:18px 11px 12px}
+.side .head{padding:0 7px 12px}
+.side select{width:100%;margin-top:12px;font-size:14px}
+#trials{display:grid;gap:3px;max-height:min(640px,76vh);overflow:auto;padding:5px;scrollbar-width:thin}
+.choice{background:none;gap:9px;width:100%;padding:10px 8px;text-align:left;border:1px solid transparent;line-height:1.45;border-radius:7px;font-size:13px}
+.choice b{font-weight:590;flex:1}
+.choice[aria-pressed=true]{background:#e8f4ef;border-color:#629a87;color:#0c483e}
+.number{color:var(--dim);font:12px var(--mono)}
+.count{font-size:12px;min-width:23px;justify-content:center;padding:2px 6px}
+.inspector{padding:22px 24px}
+#detail{scroll-margin:20px}
+#slate{display:grid;gap:18px}
+.trail{margin:16px 0 22px;gap:9px}
+.stage{gap:9px;font-size:14px;padding:8px 13px;border-radius:7px;position:relative;font-weight:560}
+.stage .idx{font-size:12px;font-family:var(--mono)}
+.stage[aria-pressed=true],.stage[aria-pressed=true]:hover{color:white;background:var(--green);border-color:var(--green)}
+.mark{color:var(--bad);background:#ffdfcd;padding:0 6px;border-radius:12px;font-weight:750}
+.heading{margin-bottom:13px}
+#position{font-size:13px;color:var(--dim);margin-top:2px}
+#comparison{border-top:1px solid var(--line)}
+.observation{display:grid;grid-template-columns:1fr 1.2fr 1.28fr 82px;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:13px 10px}
+.observation.labels{padding-top:10px;padding-bottom:10px;background:#f6f8f6}
+.observation h3{font-size:14px;font-weight:660}
+.observation strong{justify-self:end;font-size:13px}
+.observation .mono,.pair .mono{font-size:13px;line-height:1.65}
+.observation .label:last-child{text-align:right}
+.observation.problem{border-bottom-color:#f0d7c6}
+.observation.problem h3,.observation.problem .expect{color:var(--ink)}
+.answer{display:block}
+.notes{margin-top:14px;font-size:14px}
+.note{padding:10px 14px;border-left:3px solid #c34c2d;line-height:1.6;background:var(--rose);color:#77361d}
+.note+.note{margin-top:4px}
+.note code{font-size:13px;font-weight:670}
+#scope{margin-top:14px;padding:12px 15px;border-radius:8px}
+#contrasts{padding:21px 24px}
+#contrasts .small{margin:6px 0 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.path{text-align:left;display:grid;gap:6px;align-content:start;padding:14px}
+.path b{display:block;color:var(--green);font-size:15px}
+.path .label{margin-top:3px}
+.path .small{margin:0!important}
+#pairs{max-width:48%;font-size:14px}
+details{margin:18px 0 24px;padding:15px 20px}
+summary{font-weight:650;cursor:pointer;min-height:28px}
+details p{max-width:83ch;margin-top:12px;color:var(--dim);font-size:14px}
+.foot{padding:0 0 26px;color:var(--dim);font-size:13px;flex-wrap:wrap}
+@media(min-width:861px){#mobile{display:none}}
+@media(max-width:980px){
+  .stat{padding:0 15px}
+  .inspector,#contrasts{padding:18px}
+  .observation{grid-template-columns:1fr 1fr 1.2fr 68px;gap:8px}
+}
+@media(max-width:860px){
+  .layout{grid-template-columns:100%;gap:12px;margin:12px 0}
+  .side{padding:14px 18px}
+  .side .head{padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+  .side .split{display:none}
+  .side select{margin:0}
+  #trials{display:none}
+  #slate{gap:12px}
+  .stats{grid-template-columns:1fr 1fr;padding:0}
+  .stat{padding:14px 18px}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat-line{font-size:24px}
+}
+@media(max-width:590px){
+  .wrap{width:93%}
+  .nav{min-height:60px}
+  .nav .small,.nav svg.download{display:none}
+  .nav button{font-size:13px}
+  .intro{padding:20px 0 16px}
+  .intro .split,.inspector .split,#contrasts .split{display:grid;gap:8px;justify-content:start}
+  .pill{justify-self:start}
+  .stat{padding:12px}
+  .stat .small,.meta{font-size:12px}
+  .label{letter-spacing:.055em;font-size:11px}
+  .inspector,.side,#contrasts{padding:15px}
+  #pairs{max-width:100%}
+  .trail{margin:12px 0 16px;gap:6px}
+  .stage{padding:7px 10px;gap:6px}
+  .observation{padding:12px 8px;grid-template-columns:1fr 1fr}
+  .observation strong{grid-row:1;grid-column:2}
+  .observation.labels{display:none}
+  .expect:before,.observe:before{display:block;font:600 11px/1.6 system-ui;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+  .expect:before{content:"Expected"}
+  .observe:before{content:"Observed"}
+  .pair,.side .head{grid-template-columns:1fr}
+}
+@media print{
+  .top button,.side,.skip,details{display:none}
+  .layout{display:block}
+  #contrasts,.inspector{margin-top:16px;break-inside:avoid}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#detail">Skip to selected schedule</a>
+<header class="top">
+  <div class="wrap nav">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#90ecc1" stroke-width="2.3" stroke-linecap="round">
+        <path d="M5 18h5c6 0 3-10 10-10h8M10 18c6 0 3 10 10 10h8M10 18h18"/>
+        <g fill="#102f2e"><circle cx="6" cy="18" r="3.3"/><circle cx="28" cy="8" r="3.3"/><circle cx="28" cy="28" r="3.3"/></g>
+        <circle cx="28" cy="18" r="3.3" fill="#90ecc1"/>
+      </svg>
+      WaitProbe <span class="small">Reply report</span>
+    </div>
+    <button id="save"><svg class="download" aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 1v10m-4-4 4 4 4-4M2 12v4h14v-4"/></svg>Save trace</button>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>This offline report needs JavaScript. You can also use the command-line checker on the trace.</noscript>
+  <div class="intro">
+    <div class="split"><h1 id="title">Reply report</h1><span class="pill" id="status"></span></div>
+    <div class="meta" id="meta"></div>
+    <p id="scope" class="problem" hidden></p>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="layout">
+    <section class="panel side" aria-label="Schedule selection">
+      <div class="head">
+        <div class="split"><h2>Schedules</h2><span class="small" id="total"></span></div>
+        <select id="filter" aria-label="Filter by finding"></select>
+        <select id="mobile" aria-label="Select schedule"></select>
+      </div>
+      <div id="trials"></div>
+    </section>
+    <div id="slate">
+      <section class="panel inspector" id="detail" tabindex="-1" aria-labelledby="selected">
+        <div class="split">
+          <h2 id="selected"></h2>
+          <div class="small" id="runState"></div>
+        </div>
+        <div class="trail" role="group" aria-label="Select an observation" id="steps"></div>
+        <div class="heading"><h3 id="frame"></h3><div id="position"></div></div>
+        <div id="comparison"></div>
+        <div class="notes" id="notes"></div>
+        <div class="sr" id="announce" role="status"></div>
+      </section>
+      <section class="panel" id="contrasts" hidden aria-labelledby="paired">
+        <div class="split"><h2 id="paired">Same replies, different observations</h2><select id="pairs" aria-label="Select comparison"></select></div>
+        <p id="pairInfo" class="small"></p>
+        <div class="pair" id="pair"></div>
+      </section>
+    </div>
+  </div>
+  <details class="panel"><summary>Coverage and interpretation</summary>
+    <p id="coverage"></p>
+    <p>Each question starts open and accepts one distinct reply. A plus joins replies in a single submission. An arrow starts the next submission. A prefix can deliberately stop with questions open.</p>
+    <p>Live is the pending list exposed by the adapter. Saved comes from a separate read. Delivered counts inputs seen by receivers during this step. Final answers are evaluated only on completion. Step entries alone do not prove delivery.</p>
+    <p>Contrasts compare two observed paths after the same replies. They use cumulative deliveries and ignore list order. A difference does not identify a cause. A repeated prefix may also differ between trials.</p>
+  </details>
+</main>
+<footer class="wrap foot"><span>WaitProbe · Offline report</span><span id="format" class="mono"></span></footer>
+<script id="data" type="application/json">__WAITPROBE_DATA__</script>
+<script>
+"use strict"
+const $ = id => document.getElementById(id)
+const {trace, stats:s, issues, replies, shortfall} = JSON.parse($("data").textContent)
+const {adapter, version, keys, trials} = trace
+const affected = issues.filter(list => list.length).length
+const count = issues.reduce((sum, list) => sum + list.length, 0)
+const codes = Array.from(new Set(issues.flat().map(entry => entry[1]))).sort()
+const node = (tag, text, cls = "") => {
+  const item = document.createElement(tag)
+  item.className = cls
+  if (text != null) item.textContent = text
+  return item
+}
+const fmt = value => value.toLocaleString("en-US")
+const number = i => String(i + 1).padStart(2, "0")
+const nameOf = plan => plan.map(b => b.join(" + ")).join(" → ") || "Start"
+const list = values => values.join(", ") || "None"
+const pairs = values => list(values.map(([k,v]) => k + " ← " + v))
+const codeOf = id => {
+  const [field] = id.split(".")
+  return field === "delivery" ? "received" : field === "run" ? "done" : field
+}
+const ok = !affected && !shortfall
+const summary = (label, value, total, detail, cls = "") => {
+  const card = node("div", null, "stat")
+  const line = node("div", value == null ? "—" : fmt(value), "stat-line " + cls)
+  if (total) line.append(node("span", "/ " + fmt(total)))
+  card.append(node("div", label, "label"), line, node("div", detail, "small"))
+  $("stats").append(card)
+}
+document.title = "WaitProbe · " + adapter + " " + version
+$("title").textContent = adapter==="demo" ? "Parallel replies · Demo" : adapter
+$("status").textContent = ok ? "Checks passed" : (affected ? "Check failed" : "Incomplete coverage")
+$("status").classList.toggle("problem", !ok)
+$("meta").append(node("code", version), node("span", keys.length + (keys.length===1 ? " question" : " questions")),
+  node("span", fmt(s.frames) + " observations"),node("span", fmt(s.prefixes) + " distinct prefixes"))
+if (shortfall) {
+  $("scope").hidden = false
+  $("scope").textContent = "Required coverage was not reached for " + shortfall + "."
+}
+summary("Affected schedules", affected, s.schedules, fmt(count) + (count===1 ? " finding" : " findings"), affected ? "warn" : "ok")
+summary("Correct answers", s.finished ? s.correct_final : null, s.finished, s.finished ? "Final sets at completion" : "No completion observed", s.finished && s.correct_final===s.finished ? "ok" : "")
+summary("Single replies",s.transitions,s.possible_transitions,"Distinct transitions")
+summary("Submitted sets",s.submitted_sets,s.possible_sets,s.comparable_sets + " with multiple paths")
+$("coverage").textContent = [
+  fmt(s.orders) + " of " + fmt(s.possible_orders) + " complete single-reply orders",
+  fmt(s.batches) + " of " + fmt(s.possible_batches) + " complete schedules including batches",
+  fmt(s.blocked) + " blocked",
+  fmt(s.repeated_prefixes) + " repeated prefixes",
+  fmt(s.contrasts.length) + " example contrasts"
+].join(" · ") + "."
+$("format").textContent = trace.format
+$("save").onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(trace)], {type:"application/json"}))
+  const link = node("a")
+  link.href = url
+  link.download = "waitprobe.json"
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+let current = 0
+const filter = $("filter")
+const options = $("mobile")
+const matches = (i) => filter.value === "*" || issues[i].some(entry => filter.value === "!" || entry[1] === filter.value)
+filter.add(new Option("All schedules", "*"))
+if (affected) filter.add(new Option("With findings", "!"))
+for (const code of codes) filter.add(new Option(code, code))
+const buttons = trials.map((trial, i) => {
+  const n = issues[i].length
+  const label = nameOf(trial.schedule)
+  const button = node("button", null, "choice")
+  button.append(node("span", number(i), "number"), node("b", label),
+    node("span", n || "✓", "count" + (n ? " problem" : "")))
+  button.prepend(node("span","Schedule ","sr"))
+  button.append(node("span",n ? " findings" : " passed","sr"))
+  button.onclick = () => choose(i)
+  $("trials").append(button)
+  return button
+})
+function refresh() {
+  options.replaceChildren()
+  trials.forEach((trial, i) => {
+    buttons[i].hidden = !matches(i)
+    if (!buttons[i].hidden) options.add(new Option(number(i) + " · " + nameOf(trial.schedule), i))
+  })
+  $("total").textContent = options.length + " of " + trials.length
+}
+filter.onchange = () => { refresh(); choose(Number(options.value)) }
+options.onchange = () => choose(Number(options.value))
+
+function choose(i, target) {
+  if (!matches(i)) { filter.value = "*"; refresh() }
+  buttons[current].setAttribute("aria-pressed","false")
+  current = i
+  options.value = String(i)
+  buttons[i].setAttribute("aria-pressed","true")
+  const trial = trials[i]
+  const last = trial.frames.at(-1)
+  const first = issues[i].find(f => filter.value.length === 1 || filter.value === f[1])
+  const selected = target ?? first?.[0] ?? (trial.frames.length - 1)
+  $("selected").textContent = "Schedule " + number(i)
+  $("runState").textContent = (trial.blocked ? "Blocked" : last.done ? "Finished" : "Prefix only") + " · " +
+    issues[i].length + (issues[i].length===1 ? " finding" : " findings")
+  $("steps").replaceChildren()
+  const labels = ["Start", ...trial.schedule.map(batch => batch.join(" + "))]
+  labels.slice(0, trial.frames.length + Number(!!trial.blocked)).forEach((text, j) => {
+    const button = node("button", null, "stage")
+    const counts = issues[i].filter(f => f[0]===j).length
+    button.append(node("span", String(j), "idx"), node("span", text))
+    if (counts) button.append(node("span", "!", "mark"))
+    button.prepend(node("span","Frame ","sr"))
+    button.append(node("span"," · " + counts + " findings","sr"))
+    button.onclick = () => show(j)
+    $("steps").append(button)
+  })
+  show(selected)
+}
+
+function show(step) {
+  const trial = trials[current]
+  const frame = trial.frames[step]
+  const here = issues[current].filter(f => f[0]===step)
+  const batch = step ? trial.schedule[step-1] : []
+  const pending = keys.filter(k => !trial.schedule.slice(0,step).flat().includes(k))
+  Array.from($("steps").children).forEach((b,j) => b.setAttribute("aria-pressed", String(j===step)))
+  const caption = !frame ? "Blocked before " + list(batch) : step ? "After " + batch.join(" + ") : "Initial observation"
+  $("frame").textContent = caption
+  $("position").textContent = frame ? (pending.length ? "Expected pending · " + list(pending) : "All replies submitted") : "No frame was recorded for this submission."
+  $("announce").textContent = "Schedule " + (current+1) + ". " + caption + ". " + here.length + " findings."
+  const table = $("comparison")
+  table.replaceChildren()
+  const notes = $("notes")
+  notes.replaceChildren()
+  notes.hidden = !here.length
+  for (const [,code,key,expected,observed] of here) {
+    const item = node("div", null, "note")
+    item.append(node("code", code + (key ? " · " + key : "")), " — expected " + expected + ", observed " + observed)
+    notes.append(item)
+  }
+  if (!frame) return
+  const head = node("div", null, "observation labels")
+  for (const label of ["Observation","Expected","Observed","Check"]) head.append(node("div",label,"label"))
+  table.append(head)
+  function row(field, title, expected, actual, status) {
+    const bad = here.some(f => codeOf(f[1])===field)
+    const line = node("div", null, "observation" + (bad ? " problem" : ""))
+    const cell = (value, cls, label) => {
+      const col = node("div",null,"mono " + cls)
+      col.append(node("span",label,"sr"))
+      for (const item of (Array.isArray(value) ? value : [value])) col.append(node("span",item,"answer"))
+      return col
+    }
+    line.append(node("h3",title),cell(expected,"expect","Expected "),cell(actual,"observe","Observed "),
+      node("strong", bad ? "Differs" : status || "Match", bad ? "warn" : status ? "small" : "ok"))
+    table.append(line)
+  }
+  const lines = entries => entries.length ? entries.map(([k,v]) => k + " ← " + v) : "None"
+  row("live","Live questions",list(pending),list(frame.live))
+  if (frame.primary) row("primary","Primary question",list(frame.live.slice(0,1)),list(frame.primary))
+  row("saved","Saved questions",list(pending),list(frame.saved))
+  if (frame.labels) row("labels","Resume labels",lines(pending.map(k=>[k,k])),lines(Object.entries(frame.labels)))
+  if (frame.entered) row("entered","Steps entered","Recorded only",list(frame.entered),"Context")
+  row("received","Delivered now",lines(batch.map(k=>[k,replies[k]])),lines(frame.received))
+  const expectDone = !pending.length
+  if (frame.done !== expectDone) row("done","Completion",expectDone ? "Done" : "Waiting",frame.done ? "Done" : "Waiting")
+  row("answers","Final answers",expectDone ? lines(Object.entries(replies)) : "Pending",
+    frame.done ? lines(Object.entries(frame.answers)) : "Pending", frame.done && expectDone ? null : "Deferred")
+}
+
+function drawPair() {
+  const item = s.contrasts[Number($("pairs").value)]
+  $("pair").replaceChildren()
+  $("pairInfo").textContent = (item.kind==="repeat" ? "Repeated prefix" : "Different prefixes") +
+    " · Submitted " + list(item.submitted) + ". Compare " + item.fields.join(", ") + "."
+  for (const point of [item.left,item.right]) {
+    const i = point.trial-1
+    const trial = trials[i]
+    const frame = trial.frames[point.step]
+    const button = node("button", null, "path")
+    button.append(node("span","Schedule " + number(i) + " · Frame " + point.step,"label"),
+      node("b",nameOf(trial.schedule.slice(0,point.step)) + " ↗"))
+    for (const field of item.fields) {
+      let value = frame[field]
+      if (field==="received") value = pairs(trial.frames.slice(0,point.step+1).flatMap(f=>f.received))
+      else if (Array.isArray(value)) value = list(value)
+      else if (value && typeof value==="object") value = pairs(Object.entries(value))
+      button.append(node("span", field + " · " + (value ?? "Pending"), "mono"))
+    }
+    button.onclick = () => { choose(i,point.step); $("detail").focus() }
+    $("pair").append(button)
+  }
+}
+if (s.contrasts.length) {
+  $("contrasts").hidden = false
+  s.contrasts.forEach((c,i) => $("pairs").add(new Option((i+1)+" · "+(c.submitted.join(" + ") || "Start"),i)))
+  $("pairs").onchange = drawPair
+  drawPair()
+}
+refresh()
+choose(Math.max(0,issues.findIndex(list=>list.length)))
+</script>
+</body>
+</html>
