@@ -16,7 +16,11 @@ Final answers              pending              pending
 
 ## Try it in a minute
 
-From a checkout, use Python 3.10 or later. The checker has no runtime dependencies. The demos need no API keys, model, or server.
+Use Python 3.10 or later. The checker has no runtime dependencies. The demos need no API keys, model, or server.
+
+**Single file.** Download [waitprobe.pyz](https://github.com/bayrameker/waitprobe/releases/latest/download/waitprobe.pyz) and run `python waitprobe.pyz demo --clean --batches`. The [release page](https://github.com/bayrameker/waitprobe/releases/latest) also includes a sample HTML report.
+
+**From a checkout** you can run both controls directly.
 
 ```sh
 python -m waitprobe demo --clean --batches --require batches

@@ -5,4 +5,4 @@ include adapters/node/*.mjs adapters/node/package.json adapters/node/yarn.lock
 include docs/*.md docs/report.png
 include results/*.json results/README.md
 include tests/*.py
-include ci/github-actions.yml
+include ci/github-actions.yml ci/portable.py

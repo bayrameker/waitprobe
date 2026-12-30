@@ -10,6 +10,7 @@ from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
 
+from . import __version__
 from .checks import Finding, check, compare
 from .coverage import Point, coverage
 from .demo import demo
@@ -20,6 +21,7 @@ from .runner import command, shrink
 
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(prog="waitprobe", description=__doc__)
+    root.add_argument("--version", action="version", version=f"waitprobe {__version__}")
     sub = root.add_subparsers(dest="action", required=True)
     for name, description in (
         ("plan", "write a JSON request for an adapter, without running it"),

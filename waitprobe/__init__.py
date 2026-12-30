@@ -5,6 +5,8 @@ from .coverage import Contrast, Coverage, Point, coverage
 from .plans import format_plan, parse_plan, schedules
 from .protocol import FORMAT, decode, request, validate
 
+__version__ = "0.1.0"
+
 __all__ = [
     "FORMAT",
     "Contrast",

@@ -21,6 +21,8 @@ ruff format --check .
 mypy --strict --python-version 3.10 waitprobe
 ```
 
+Build a portable copy with `python ci/portable.py` and check it with `python dist/waitprobe.pyz --version`. The archive contains only the checker, its report template, a launcher and the license. The optional adapters remain in the checkout.
+
 The [GitHub Actions template](ci/github-actions.yml) contains the Python matrix, wheel smoke test, quality checks and pinned integration runs. It is an example under `ci/`. To enable it in your own repository, place it in `.github/workflows/`. A green fixture check means the observations matched the reviewed baseline. Application CI should gate on the exit status of `waitprobe run` or `waitprobe check`.
 
 ## Adding an adapter
